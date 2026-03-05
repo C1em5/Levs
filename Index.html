@@ -1,0 +1,36 @@
+<div style="display:flex; justify-content:center; align-items:center; height:300px; flex-direction:column; font-family:Arial;">
+
+  <h2>Введите секретный код 💌</h2>
+
+  <input type="text" id="codeInput"
+    placeholder="Введите код"
+    style="padding:12px; width:250px; font-size:16px; text-align:center;">
+
+  <br><br>
+
+  <button onclick="checkCode()"
+    style="padding:12px 30px; font-size:16px; cursor:pointer;">
+    ✨ Подтвердить
+  </button>
+
+  <p id="error" style="color:red; margin-top:15px;"></p>
+
+</div>
+
+<script>
+function checkCode() {
+  var code = document.getElementById("codeInput").value;
+
+  var links = {
+    "LOVE1": "ССЫЛКА_НА_СТРАНИЦУ_1",
+    "LOVE2": "ССЫЛКА_НА_СТРАНИЦУ_2",
+    "LOVE3": "ССЫЛКА_НА_СТРАНИЦУ_3"
+  };
+
+  if (links[code]) {
+    window.location.href = links[code];
+  } else {
+    document.getElementById("error").innerText = "❌ Неверный код";
+  }
+}
+</script>
